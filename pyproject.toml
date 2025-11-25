@@ -1,0 +1,33 @@
+[tool.ruff]
+# Where your source code lives
+src = ["dndgame", "tests"]
+
+# Keep this consistent across tools
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# What rule families to enable:
+# E,F,W  = flake8-style errors/warnings
+# I      = import sorting
+# B      = bugbear (common bug patterns)
+# UP     = pyupgrade (modern Python)
+# D      = pydocstyle (docstrings)
+select = ["E", "F", "W", "I", "B", "UP", "D"]
+
+# Some docstring rules are very strict; you can relax a few:
+ignore = [
+    "D100",  # missing docstring in public module
+    "D104",  # missing docstring in public package
+    "D107",  # missing __init__ docstring
+]
+
+# Example: tests usually don’t need full docstrings
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+
+[tool.ruff.format]
+# Make Ruff your formatter too (optional, but nice)
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
